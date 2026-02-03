@@ -7,7 +7,26 @@
     <title>front-end-lab2</title>
   </head>
   <body>
-    <div id="app"></div>
+    <section>
+      <h1>Webbutveckling - Ramschema</h1>
+      <label for="search">Sök:
+      <input type="search" id="search" name="search-cource"> 
+      </label>
+
+      <table>
+        <thead id="course-heading">
+        <tr>
+          <th>Kurskod</th>
+          <th>Kursnamn</th>
+          <th>Progession</th>
+        </tr>
+        </thead>
+        <tbody id="course-content">
+        <!-- Här läggs kurserna till från API -->  
+        </tbody>
+      </table>
+      
+    </section>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
