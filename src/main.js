@@ -1,6 +1,9 @@
 import "./style.css";
 
-document.addEventListener("DOMContentLoaded", async () => {
+let courses = [];
+
+document.addEventListener("DOMContentLoaded",  () => {
+  document.querySelector("#search").addEventListener("input", filterCourses);
   loadCourses();
 });
 
@@ -9,7 +12,7 @@ async function loadCourses() {
 
   try {
     const response = await fetch(url);
-    const courses = await response.json();
+    courses = await response.json();
 
     displayCources(courses);
   } catch (error) {
@@ -17,19 +20,33 @@ async function loadCourses() {
   }
 }
 
+function filterCourses() {
+  let searchPhrase = document.querySelector("#search").value;
+  let filteredCourses = courses.filter(
+    (course) =>
+      course.code.toLowerCase().includes(searchPhrase) ||
+      course.coursename.toLowerCase().includes(searchPhrase),
+  );
+  displayCources(filteredCourses);
+}
+
 function displayCources(courses) {
   const courseListEl = document.querySelector("#course-list");
+  courseListEl.innerHTML = "";
 
-  courses.forEach(course => {
+  courses.forEach((course) => {
     courseListEl.innerHTML += `
     <tr>
     <td>${course.code}</td>
     <td>${course.coursename}</td>
-    <td><a href="${course.syllabus}" target="_blank" rel="noopener noreferrer">Visa kursplan</a></td>
     <td>${course.progression}</td>
+    <td><a href="${course.syllabus}" target="_blank" rel="noopener noreferrer">Visa kursplan</a></td>
 </tr>
 
-    `
+    `;
   });
 }
-displayCources();
+
+function sortCourseList() {
+  const sortCourseListEl = document.querySelector("#course-heading");
+}
