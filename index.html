@@ -4,20 +4,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
     <title>front-end-lab2</title>
   </head>
   <body>
+    <div class="container">
+    <main>
     <section>
       <h1>Webbutveckling - Ramschema</h1>
       <label for="search">Sök:
-      <input type="search" id="search" name="search-cource"> 
+      <input type="search" id="search" name="search-cource" placeholder="Sök på kurskod eller kursnamn" autocomplete="off"> 
       </label>
 
       <table>
-        <thead id="course-heading">
+        <thead>
         <tr>
-          <th>Kurskod</th>
-          <th>Kursnamn</th>
+          <th id="code-heading" class="course-heading">Kurskod</th>
+          <th id="name-heading" class="course-heading">Kursnamn</th>
           <th>Progression</th>
           <th>Kursplan</th>
         </tr>
@@ -29,5 +32,7 @@
       
     </section>
     <script type="module" src="/src/main.js"></script>
+    </main>
+  </div>
   </body>
 </html>

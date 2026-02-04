@@ -1,10 +1,29 @@
-import "./style.css";
+
 
 let courses = [];
 
-document.addEventListener("DOMContentLoaded",  () => {
-  document.querySelector("#search").addEventListener("input", filterCourses);
+document.addEventListener("DOMContentLoaded", () => {
   loadCourses();
+
+  /*Händelselyssnare till sortering av sökfiltrering */
+  document.querySelector("#search").addEventListener("input", filterCourses);
+
+  /*Händelselyssnare till sortering av kursnamn */
+  document.querySelector("#code-heading").addEventListener("click", () => {
+    const sortedByCode = [...courses].sort((a, b) =>
+      a.code (b.code),
+    );
+    displayCourses(sortedByCode);
+  });
+
+/*Händelselyssnare till sortering av kursnamn */
+  document.querySelector("#name-heading").addEventListener("click", () => {
+    const sortedByName = [...courses].sort((a, b) =>
+      a.coursename.localeCompare(b.coursename),
+    );
+    displayCourses(sortedByName);
+  });
+
 });
 
 async function loadCourses() {
@@ -14,7 +33,7 @@ async function loadCourses() {
     const response = await fetch(url);
     courses = await response.json();
 
-    displayCources(courses);
+    displayCourses(courses);
   } catch (error) {
     console.error("Error: ", error);
   }
@@ -27,10 +46,10 @@ function filterCourses() {
       course.code.toLowerCase().includes(searchPhrase) ||
       course.coursename.toLowerCase().includes(searchPhrase),
   );
-  displayCources(filteredCourses);
+  displayCourses(filteredCourses);
 }
 
-function displayCources(courses) {
+function displayCourses(courses) {
   const courseListEl = document.querySelector("#course-list");
   courseListEl.innerHTML = "";
 
@@ -45,8 +64,4 @@ function displayCources(courses) {
 
     `;
   });
-}
-
-function sortCourseList() {
-  const sortCourseListEl = document.querySelector("#course-heading");
 }
