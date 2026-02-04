@@ -1,26 +1,31 @@
-
+import "./style.css";
 
 let courses = [];
 
 document.addEventListener("DOMContentLoaded", () => {
   loadCourses();
 
-  /*Händelselyssnare till sortering av sökfiltrering */
+  /*Händelselyssnare till sortering av sök */
   document.querySelector("#search").addEventListener("input", filterCourses);
 
   /*Händelselyssnare till sortering av kursnamn */
   document.querySelector("#code-heading").addEventListener("click", () => {
     const sortedByCode = [...courses].sort((a, b) =>
-      a.code (b.code),
-    );
+      a.code.localeCompare(b.code));
     displayCourses(sortedByCode);
+  });
+
+  /*Händelselyssnare till sortering av progression */
+  document.querySelector("#progression-heading").addEventListener("click", () => {
+    const sortedByProgression = [...courses].sort((a, b) =>
+    a.progression.localeCompare(b.progression));
+    displayCourses(sortedByProgression);
   });
 
 /*Händelselyssnare till sortering av kursnamn */
   document.querySelector("#name-heading").addEventListener("click", () => {
     const sortedByName = [...courses].sort((a, b) =>
-      a.coursename.localeCompare(b.coursename),
-    );
+      a.coursename.localeCompare(b.coursename));
     displayCourses(sortedByName);
   });
 
@@ -40,7 +45,7 @@ async function loadCourses() {
 }
 
 function filterCourses() {
-  let searchPhrase = document.querySelector("#search").value;
+  let searchPhrase = document.querySelector("#search").value.toLowerCase();
   let filteredCourses = courses.filter(
     (course) =>
       course.code.toLowerCase().includes(searchPhrase) ||

@@ -1,38 +1,83 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+html {
+  overflow-y: scroll; /* Scrollbaren är alltid synlig vilket gör att sidans bredd inte hoppar när man söker */
+}
+
+body {
+  font-family: Roboto, sans-serif;
+}
 .container {
-    max-width: 960px;
-    margin: auto;
-    padding-inline: 2rem;
+  max-width: 960px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  padding: 2rem;
 }
 
+h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+section {
+  padding-inline: 2rem;
+}
 
 .course-heading {
-    text-decoration: underline;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.course-heading:hover {
+  text-decoration: none;
+}
+
+
+label {
+  display: block;
+  font-size: 1.5rem;
 }
 
 input {
-   width: 50%;
-   height: 2rem;
+  width: 95%;
+  height: 3rem;
+  margin-top: 0.3rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 5px;
 }
+
 table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 0 auto;
+  border-collapse: collapse;
 }
 
 th {
-    text-align: left;
-    padding-left: 0.5rem;
-    font-size: 1.5rem;
+  text-align: left;
+  padding-left: 1.5rem;
+  font-size: 1.3rem;
 }
 
 td {
-    border-bottom: 1px solid rgb(177, 176, 176);
-    padding: 0.5rem;
-    font-size: 1.2rem;
+  border-bottom: 1px solid rgba(177, 176, 176, 0.6);
+  padding: 1.5rem;
+  font-size: 1rem;
+}
+a {
+  text-decoration: none;
+  padding: 0.3rem 1.5rem;
+  background-color: rgb(197, 166, 129);
+  color: black;
+  border-radius: 5px;
+}
+
+a:hover {
+  background-color: rgb(242, 218, 189);
 }
